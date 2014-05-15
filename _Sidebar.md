@@ -1,5 +1,5 @@
 * [Index](index.md)
-* [Quick Start](quickstart.md)
+* [Quick Start](quick-start.md)
 * [Defining Services](defining-services.md)
 * [Referencing Services](referencing-services.md)
 * [Configuration and Bootstrapping](configuration-and-bootstrapping.md)

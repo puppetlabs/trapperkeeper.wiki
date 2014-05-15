@@ -20,7 +20,7 @@ It ties together a few nice patterns we've come across in the clojure community:
 * Component lifecycles (["Component"](https://github.com/stuartsierra/component), ["jig"](https://github.com/juxt/jig#components))
 * [Composable services](http://blog.getprismatic.com/blog/2013/2/1/graph-abstractions-for-structured-computation) (based on the excellent [Prismatic graph library](https://github.com/Prismatic/plumbing))
 
-We also had a few other needs that Trapperkeeper addresses (some of these arise because of the fact that we at Puppet Labs are shipping on-premise software, rather than SaaS.  The framework is a shipping part of the application, in addition to providing useful features for development):
+We also had a few other needs that Trapperkeeper addresses (some of these arise because of the fact that we at Puppet Labs are shipping on-premises software, rather than SaaS.  The framework is a shipping part of the application, in addition to providing useful features for development):
 
 * Well-defined service interfaces (using clojure protocols)
 * Ability to turn services on and off via configuration after deploy
