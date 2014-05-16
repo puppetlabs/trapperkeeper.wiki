@@ -31,4 +31,4 @@ middlewares = [lighttable.nrepl.handler/lighttable-ops]
 
 ## The `nREPL` server
 
-For more information on the nREPL server see [the tools.nrepl README](https://github.com/clojure/tools.nrepl/blob/master/README.md).
+For more information on the nREPL server, see [the tools.nrepl README](https://github.com/clojure/tools.nrepl/blob/master/README.md).
