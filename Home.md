@@ -4,11 +4,13 @@
 
 freenode: #trapperkeeper
 
-## Installation
+## Installation and Quick Start
 
 Add the following dependency to your `project.clj` file:
 
     [puppetlabs/trapperkeeper "0.4.2"]
+
+Check out the [Trapperkeeper Quick Start](Trapperkeeper-Quick-Start) for an example of how to create and structure a Trapperkeeper project.
 
 ## Overview
 
@@ -26,8 +28,7 @@ We also had a few other needs that Trapperkeeper addresses (some of these arise 
 * Ability to turn services on and off via configuration after deploy
 * Ability to swap service implementations via configuration after deploy
 * Ability to load multiple web apps (usually Ring) into a single webserver
-* Unified initialization of logging and configuration so services don't have to
-  concern themselves with the implementation details
+* Unified initialization of logging and configuration so services don't have to concern themselves with the implementation details
 * Super-simple configuration syntax
 
 A "service" in Trapperkeeper is represented as simply a map of clojure functions.  Each service can advertise the functions that it provides via a protocol, as well as list other services that it has a dependency on.  You then configure Trapperkeeper with a list of services to run and launch it.  At startup, it validates that all of the dependencies are met and fails fast if they are not.  If they are, then it injects the dependency functions into each service and starts them all up in the correct order.
