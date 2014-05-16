@@ -157,9 +157,8 @@ To use them, you may simply specify a dependency on them:
 
 This has two main use-cases:
 
-* "worker" / background threads that your service may launch
-* a section of code that needs to execute in a service function, in which any 
-  error is so problematic that the entire application should shut down
+  * "worker" / background threads that your service may launch
+  * a section of code that needs to execute in a service function, in which any error is so problematic that the entire application should shut down
 
 `shutdown-on-error` accepts either two or three arguments: `[service-id f]` or `[service-id f on-error-fn]`.
 
