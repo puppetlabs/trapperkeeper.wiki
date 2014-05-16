@@ -1,6 +1,6 @@
 # Trapperkeeper Quick Start
 
-### Lein Template
+## Lein Template
 
 A Leiningen template is available that shows a suggested project structure:
 
@@ -12,7 +12,7 @@ Once you've created a project from the template, you can run it via the lein ali
 
 Note that the template is not intended to suggest a specific namespace organization; it's just intended to show you how to write a service, a web service, and tests for each.
 
-### Hello World
+## Hello World
 
 Here's a "hello world" example for getting started with Trapperkeeper.
 
@@ -48,7 +48,7 @@ First, you need to define one or more services:
     context))
 ```
 
-Then, you need to define a Trapperkeeper bootstrap configuration file, which simply lists the services that you want to load at startup.  This file should be named `bootstrap.cfg` and should be located at the root of your classpath (so, a good spot for it would be in your `resources` directory).
+Then, you need to define a Trapperkeeper bootstrap configuration file, which simply lists the services that you want to load at startup.  This file should be named `bootstrap.cfg` and should be located at the root of your classpath (a good spot for it would be in your `resources` directory).
 
 ```clj
 hello/hello-consumer-service
@@ -61,4 +61,4 @@ Lastly, set Trapperkeeper to be your `:main` in your Leiningen project file:
 :main puppetlabs.trapperkeeper.main
 ```
 
-And now you should be able to run the app via `lein run --config ...`.  This example doesn't do much; for a more interesting example that shows how you can use Trapperkeeper to create a web application, check out the [Example Web Service](https://github.com/puppetlabs/trapperkeeper-webserver-jetty9/tree/master/examples/ring_app) included in the Trapperkeeper webserver service project.
+And now you should be able to run the app via `lein run --config ...`.  This example doesn't do much; for a more interesting example that shows how you can use Trapperkeeper to create a web application, check out the [Example Web Service](https://github.com/puppetlabs/trapperkeeper-webserver-jetty9/tree/master/examples/ring_app) included in the Trapperkeeper webserver service project.  To get started defining your own services in Trapperkeeper, head to the [Defining Services](Defining-Services.md) page.
