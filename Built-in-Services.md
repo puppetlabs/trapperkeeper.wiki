@@ -69,6 +69,8 @@ Then, if you add `foo-service` to your `bootstrap.cfg` file and launch your app 
 
     foosetting2 has a value of 'bar'
 
+For more information about `bootstrap.cfg`, see the [Bootstrapping](Bootstrapping.md) page.
+
 ### Logging configuration
 
 Trapperkeeper provides some automatic configuration for logging during application startup.  This way, services don't have to deal with that independently, and all services running in the same Trapperkeeper container will be able to share a common logging configuration.  The built-in logging configuration is compatible with `clojure.tools/logging`, so services can just call the `clojure.tools/logging` functions and logging will work out of the box.
