@@ -129,4 +129,4 @@ Trapperkeeper services can use the syntax from clojure's `reify` to implement th
 
 ## Referencing Services
 
-To learn how to refer to services in the rest of your application, head over to the [Referencing Services](Referencing-Services.md) page.
+To learn how to refer to services in the rest of your application, head over to the [Referencing Services](Referencing-Services) page.

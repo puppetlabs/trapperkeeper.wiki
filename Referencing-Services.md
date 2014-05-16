@@ -8,12 +8,12 @@ In the simplest case, you may just want to grab a direct reference to one or mor
 
 ```clj
 (defservice foo-service
-   [[:BarService bar-fn]
-    [:BazService baz-fn]]
-   (init [this context]
-      (bar-fn)
-      (baz-fn)
-      context))
+  [[:BarService bar-fn]
+   [:BazService baz-fn]]
+  (init [this context]
+    (bar-fn)
+    (baz-fn)
+    context))
 ```
 
 This form expresses a dependency on two other services; one implementing the `BarService` protocol, and one implementing the `BazService` protocol.  It gives us a direct reference to the functions `bar-fn` and `baz-fn`.  You can call them as normal functions, without worrying about protocols any further.
@@ -24,11 +24,11 @@ If you want to get simple references to plain-old functions from a service (agai
 
 ```clj
 (defservice foo-service
-   [BarService BazService]
-   (init [this context]
-      ((:bar-fn BarService))
-      ((:baz-fn BazService))
-      context))
+  [BarService BazService]
+  (init [this context]
+    ((:bar-fn BarService))
+    ((:baz-fn BazService))
+    context))
 ```
 
 With this syntax, what you get access to are two local vars `BarService` and `BazService`, the value of each of which is a map.  The map keys are all keyword versions of the function names for all of the functions provided by the service protocol, and the values are the plain-old functions that you can just call directly.

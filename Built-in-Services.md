@@ -14,7 +14,7 @@ The configuration service is built-in to Trapperkeeper and is always loaded.  It
 * Initializes logging
 * Provides functions that can be injected into other services to give them access to the configuration data
 
-In its current form, the configuration service has some fairly rigid behavior.  (We hope to make it more dynamic in the future; for more info, see the [Hopes and Dreams](home.md#hopes-and-dreams) section.)  Here's how it works:
+In its current form, the configuration service has some fairly rigid behavior.  (We hope to make it more dynamic in the future; for more info, see the [Hopes and Dreams](Home#hopes-and-dreams) section.)  Here's how it works:
 
 ### Loading configuration data
 
@@ -56,20 +56,20 @@ Then, you can define a service like this:
 
 ```clj
 (defservice foo-service
-   [[:ConfigService get-in-config]]
-   ;; service initialization code
-   (init [this context]
-     (println
-      (format "foosetting2 has a value of '%s'"
-         (get-in-config [:foosection1 :foosetting2])))
-     context))
+  [[:ConfigService get-in-config]]
+  ;; service initialization code
+  (init [this context]
+    (println
+     (format "foosetting2 has a value of '%s'"
+        (get-in-config [:foosection1 :foosetting2])))
+    context))
 ```
 
 Then, if you add `foo-service` to your `bootstrap.cfg` file and launch your app with `--config ./conf.d`, during initialization of the `foo-service` you should see:
 
     foosetting2 has a value of 'bar'
 
-For more information about `bootstrap.cfg`, see the [Bootstrapping](Bootstrapping.md) page.
+For more information about `bootstrap.cfg`, see the [Bootstrapping](Bootstrapping) page.
 
 ### Logging configuration
 
@@ -201,4 +201,4 @@ In this scenario, the application would run for 10 seconds, and then the fatal e
 
 ## nREPL Service
 
-To assist in debugging applications, _Trapperkeeper_ comes with a service that allows starting an embedded network REPL (`nREPL`) inside of the running _Trapperkeeper_ process. See the [Configuring the nREPL service](Configuring-the-nREPL-Service.md) page for more information.
+To assist in debugging applications, _Trapperkeeper_ comes with a service that allows starting an embedded network REPL (`nREPL`) inside of the running _Trapperkeeper_ process. See the [Configuring the nREPL service](Configuring-the-nREPL-Service) page for more information.
