@@ -1,4 +1,4 @@
-# Dev Practices
+# Helpful Leiningen Features
 
 There's nothing really special about developing a Trapperkeeper application as compared to any other Clojure application, but there are a couple of things we've found useful:
 
