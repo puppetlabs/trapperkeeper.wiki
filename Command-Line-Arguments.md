@@ -10,7 +10,7 @@ Note that if you absolutely need control over the command line argument processi
 
 Trapperkeeper supports three command-line arguments:
 
-* `--config/-c`: The path to the configuration file or directory.  This option is required, and is used to initialize the configuration service.
+* `--config/-c`: The path to the configuration file or directory. This option is used to initialize the configuration service. This argument is optional; if not specified, Trapperkeeper will act as if you had given it an empty configuration file.
 * `--bootstrap-config/-b`: This argument is optional; if specified, the value should be a path to a bootstrap configuration file that Trapperkeeper will use (instead of looking for `bootstrap.cfg` in the current working directory or on the classpath)
 * `--debug/-d`: This option is not required; it's a flag, so it will evaluate to a boolean.  If `true`, sets the logging level to DEBUG, and also sets the `:debug` key in the configuration map provided by the configuration-service.
 
