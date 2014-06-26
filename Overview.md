@@ -33,7 +33,7 @@ Here are some ideas that we've had and things we've played around with a bit for
 
 ## More flexible configuration service
 
-The current configuration service is hard-coded to use files (`.ini`, `.edn`, `.conf`, `.json`, or `.properties`) as its back end, requires a `--config` argument on the CLI, and is hard-coded to use `logback` to initialize logging.  We'd like to make all of those more flexible; e.g., to support other persistence mechanisms, perhaps allow dynamic modifications to configuration values, support other logging frameworks, etc.  These changes will probably require us to make the service life cycle just a bit more complex, though, so we didn't tackle them for the initial releases.
+The current configuration service is hard-coded to use files (`.ini`, `.edn`, `.conf`, `.json`, or `.properties`) as its back end and is hard-coded to use `logback` to initialize logging.  We'd like to make all of those more flexible; e.g., to support other persistence mechanisms, perhaps allow dynamic modifications to configuration values, support other logging frameworks, etc.  These changes will probably require us to make the service life cycle just a bit more complex, though, so we didn't tackle them for the initial releases.
 
 ## Alternate implementations of the webserver service
 
