@@ -36,12 +36,13 @@ Here's the protocol for the configuration service:
 
 Your service may then specify a dependency on the configuration service in order to access service configuration data.
 
-Here's an example.  Assume you have a directory called `conf.d`, and in it, you have a single config file called `foo.ini` with the following contents
+Here's an example.  Assume you have a directory called `conf.d`, and in it, you have a single config file called `foo.conf` with the following contents
 
-```ini
-[foosection1]
-foosetting1 = foo
-foosetting2 = bar
+```conf
+foosection1{
+   foosetting1 = foo
+   foosetting2 = bar
+}
 ```
 
 Then, you can define a service like this:
@@ -65,13 +66,14 @@ Then, if you add `foo-service` to your `bootstrap.cfg` file and launch your app 
 
 Trapperkeeper provides some automatic configuration for logging during application startup.  This way, services don't have to deal with that independently, and all services running in the same Trapperkeeper container will be able to share a common logging configuration.  The built-in logging configuration is compatible with `clojure.tools/logging`, so services can just call the `clojure.tools/logging` functions and logging will work out of the box.
 
-The logging implementation is based on [`logback`](http://logback.qos.ch/).  This means that Trapperkeeper will look for a `logback.xml` file on the classpath, but you can override the location of this file via configuration.  This is done using the configuration setting `logging-config` in a `global` section of your ini files.
+The logging implementation is based on [`logback`](http://logback.qos.ch/).  This means that Trapperkeeper will look for a `logback.xml` file on the classpath, but you can override the location of this file via configuration.  This is done using the configuration setting `logging-config` in a `global` section of your configuration files.
 
 `logback` is based on [`slf4j`](http://www.slf4j.org/), so it should be compatible with the built-in logging of just about any existing Java libraries that your project may depend on.  For more information on configuring logback, have a look at [their documentation](http://logback.qos.ch/manual/configuration.html).
 
 For example:
 
-```INI
-[global]
-logging-config = /path/to/logback.xml
+```CONF
+global {
+   logging-config = /path/to/logback.xml
+}
 ```
