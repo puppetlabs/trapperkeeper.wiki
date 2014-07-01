@@ -86,7 +86,7 @@ This variant is very similar, but instead of passing a map of config data, you p
 ```clj
 (with-app-with-cli-data app
   [test-service1 test-service2]
-  {:config "./dev-resources/config.ini"}
+  {:config "./dev-resources/config.conf"}
   (let [test-svc  (get-service app :TestService1)]
     (is (= "baz" (t1/test-fn test-svc))))
 ```
@@ -98,7 +98,7 @@ This version accepts a vector of command-line arguments:
 ```clj
 (with-app-with-cli-args app
   [test-service1 test-service2]
-  ["--config" "./dev-resources/config.ini" "--debug"]
+  ["--config" "./dev-resources/config.conf" "--debug"]
   (let [test-svc  (get-service app :TestService1)]
     (is (= "baz" (t1/test-fn test-svc))))
 ```
