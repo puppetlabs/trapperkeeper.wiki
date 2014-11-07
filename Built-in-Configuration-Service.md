@@ -10,7 +10,7 @@ In its current form, the configuration service has some fairly rigid behavior.  
 
 ## Loading configuration data
 
-All configuration data is read from config files on disk.  When launching a Trapperkeeper application, you specify a `--config` command-line argument, whose value is a file path.  You may specify the path to a single config file, or you may specify a directory of config files. If no path is specified, Trapperkeeper will act as if you had passed it an empty configuration file.
+All configuration data is read from config files on disk.  When launching a Trapperkeeper application, you specify a `--config` command-line argument, whose value is a file path or comma-separated list of file paths.  You may specify the path to a single config file, or you may specify a directory of config files. If no path is specified, Trapperkeeper will act as if you had passed it an empty configuration file.
 
 We support several types of files for expressing the configuration data:
 
