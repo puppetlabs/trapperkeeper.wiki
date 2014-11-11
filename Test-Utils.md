@@ -52,7 +52,7 @@ Here are some of the most useful ones:
 
 ### `with-app-with-config`
 
-This macro allows you to specify the services you want to launch directly (which must include all dependencies and transitive dependencies of those services; what you would normally put in the bootstrap.cfg), and to pass in a map of configuration data that the app should use:
+This macro allows you to specify the services you want to launch directly and to pass in a map of configuration data that the app should use.  The services specified must include all dependencies and transitive dependencies needed to start each service; that is, what you'd normally put in the bootstrap.cfg.
 
 ```clj
 (ns services.test-service-1)
