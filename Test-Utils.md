@@ -39,11 +39,11 @@ The optional second parameter is a keyword describing a log level to specificall
 
 ## Testing Services
 
-For the most part, your Trapperkeeper service definitions should be written as very thin wrappers around regular clojure functions.  Thus, the vast majority of your tests can be written as normal clojure unit tests that operate on those functions directly.
+For the most part, we recommended that Trapperkeeper service definitions be written as thin wrappers around plain old functions.  This means that the vast majority of your tests can be written as unit tests that operate on those functions directly.
 
 However, it can be useful to have a few tests that actually boot up a Trapperkeeper application instance; this allows you to, for example, verify that the services that you have a dependency on get injected correctly.
 
-To this end, the testutils library code includes some helper functions and macros for creating a Trapperkeeper application.  The macros should be preferred in most cases; they generally start with the prefix `with-app-`, and allow you to create a temporary Trapperkeeper app given a list of services.  They will take care of some important mechanics for you:
+To this end, the `puppetlabs.trapperkeeper.testutils.bootstrap` namespace includes some helper functions and macros for creating a Trapperkeeper application.  The macros should be preferred in most cases; they generally start with the prefix `with-app-`, and allow you to create a temporary Trapperkeeper app given a list of services.  They will take care of some important mechanics for you:
 
 * Making sure that no JVM shutdown hooks are registered during tests, as they would be during a normal Trapperkeeper application boot sequence
 * Making sure that the app is shut down properly after the test completes.
