@@ -39,7 +39,7 @@ The optional second parameter is a keyword describing a log level to specificall
 
 ## Testing Services
 
-For the most part, we recommended that Trapperkeeper service definitions be written as thin wrappers around plain old functions.  This means that the vast majority of your tests can be written as unit tests that operate on those functions directly.
+For the most part, we recommend that Trapperkeeper service definitions be written as thin wrappers around plain old functions.  This means that the vast majority of your tests can be written as unit tests that operate on those functions directly.
 
 However, it can be useful to have a few tests that actually boot up a Trapperkeeper application instance; this allows you to, for example, verify that the services that you have a dependency on get injected correctly.
 
