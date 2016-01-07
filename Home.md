@@ -14,6 +14,7 @@ Trapperkeeper is a Clojure framework for hosting long-running applications and s
  * [Example Service](Defining-Services#example-service)
  * [Multi-arity Protocol Functions](Defining-Services#multi-arity-protocol-functions)
  * [`service`](Defining-Services#service)
+ * [Optional Services](Defining-Services#optional-services)
 * [Referencing Services](Referencing-Services)
  * [Individual Functions](Referencing-Services#individual-functions)
  * [A Map of Functions](Referencing-Services#a-map-of-functions)
