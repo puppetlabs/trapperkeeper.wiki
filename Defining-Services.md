@@ -127,6 +127,43 @@ Trapperkeeper services can use the syntax from clojure's `reify` to implement th
    (foo [this]))
 ```
 
+## Optional Services
+
+When defining a service, you have the ability to mark certain other services your service depends on as being optional. This is useful, for example, when composing your service against services that you might not need during development or for certain deployment scenarios. You can write the same code whether or not an optional service has been included in your bootstrap.cfg or not.
+
+To mark a dependency as optional, you use a different form to specify your dependencies:
+
+```clj
+(defprotocol HaikuService
+  (get-haiku [this] "return a lovely haiku"))
+(defprotocol SonnetService
+  (get-sonnet [this] "return a lovely sonnet"))
+
+;; ... snip the definitions of HaikuService and SonnetService ...
+
+(defservice poetry-service
+  PoetryService
+  {:required [HaikuService]
+   :optional [SonnetService]}
+  (haiku [this]
+    (get-haiku HaikuService))
+  (sonnet [this]
+    (if-let [sonnet-svc (tk-svc/maybe-get-service this :SonnetService)]
+      (get-sonnet sonnet-svc)
+      "insert moving sonnet here"))
+```
+
+In the above example, we use a map of the form `{:required [...] :optional [...]}` to split up our required and optional dependencies. When we run this service in TK, our code will call `(get-sonnet)` if an implementation of `SonnetService` has been included in the `bootstrap.cfg`. Otherwise, we'll return the placeholder string `"insert moving sonnet here"`.
+
+**Warning** Because of a bug in prismatic schema, you can't use the special `[:SonnetService get-sonnet]` syntax when declaring optional dependencies.
+
+The `Service` protocol now has two helpers to make it easier to work with optional dependencies:
+
+* `(maybe-get-service [this service-id])` which takes a keyword service ID and returns the service, if included, or nil
+* `(service-included? [this service-id])` which takes a keyword service ID and returns true or false based on its inclusion.
+
+These helpers live alongside the other service helpers like `get-service` in `puppetlabs.trapperkeeper.services`.
+
 ## Referencing Services
 
 To learn how to refer to services in the rest of your application, head over to the [Referencing Services](Referencing-Services) page.
