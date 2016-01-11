@@ -157,7 +157,7 @@ To mark a dependency as optional, you use a different form to specify your depen
 
 In the above example, we use a map of the form `{:required [...] :optional [...]}` to split up our required and optional dependencies. When we run this service in TK, our code will call `(get-sonnet)` if an implementation of `SonnetService` has been included in the `bootstrap.cfg`. Otherwise, we'll return the placeholder string `"insert moving sonnet here"`.
 
-**Warning** Because of a bug in prismatic schema, you can't use the special `[:SonnetService get-sonnet]` syntax when declaring optional dependencies.
+**Warning** Because of a [limitation](https://github.com/Prismatic/plumbing/issues/114) in prismatic schema, you can't use the destructuring `[:SonnetService get-sonnet]` syntax when declaring optional dependencies.
 
 The `Service` protocol has two helpers to make it easier to work with optional dependencies:
 
